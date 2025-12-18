@@ -1,13 +1,13 @@
 package com.example.SpringRestApi.controller;
-import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
+//import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
 
 import com.example.SpringRestApi.DAO.UserDaoService;
 import com.example.SpringRestApi.exception.UserNotFoundException;
 import com.example.SpringRestApi.model.User;
 import jakarta.validation.Valid;
-import org.springframework.hateoas.EntityModel;
-import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
+//import org.springframework.hateoas.EntityModel;
+//import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -33,20 +33,19 @@ public class UserController {
 
     //EntityModel
     //WebMvcLinkBuilder
-    @GetMapping("/users/{id}")
-    public EntityModel<User> retrieveUser1(@PathVariable int id){
-        User user=  userDaoService.findOne(id);
-
-        if(user== null)
-            throw new UserNotFoundException("id : " +id +"Not found ");
-
-        EntityModel<User> entityModel = EntityModel.of(user);
-
-        WebMvcLinkBuilder link = linkTo(methodOn(this.getClass()).retrieveAllUsers());
-        entityModel.add(link.withRel("all-users"));
-
-        return entityModel;
-    }
+//    @GetMapping("/users/{id}")
+//    public EntityModel<User> retrieveUser1(@PathVariable int id){
+//        User user=  userDaoService.findOne(id);
+//
+//        if(user== null)
+//            throw new UserNotFoundException("id : " +id +"Not found ");
+//
+//        EntityModel<User> entityModel = EntityModel.of(user);
+//
+//        WebMvcLinkBuilder link = linkTo(methodOn(this.getClass()).retrieveAllUsers());
+//        entityModel.add(link.withRel("all-users"));
+//        return entityModel;
+//    }
 
     //Post/Users
     @PostMapping("/users")
